@@ -9,10 +9,15 @@
 <body>
   <header class="site-header">
     <div class="container nav-bar">
-      <a class="brand" href="#top">KELLZTV</a>
+      <a class="brand" href="#top">
+        <span class="brand-beacon" aria-hidden="true"></span>
+        <span>KELLZTV</span>
+        <span class="brand-tag">RIG 98</span>
+      </a>
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="#van-build">The Van</a>
         <a href="#trades">Trades &amp; Fixes</a>
+        <a href="#photos">Photos</a>
         <a href="#radio">Shop Radio</a>
         <a href="#pinterest">Pinterest</a>
         <a class="nav-cta" href="#contact">Contact</a>
@@ -31,7 +36,7 @@
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#van-build">Explore the Van Build</a>
-          <a class="btn btn-secondary" href="#radio">Listen to Shop Radio</a>
+          <a class="btn btn-secondary" href="#photos">View Build Photos</a>
         </div>
       </div>
     </section>
@@ -103,12 +108,7 @@
       </div>
     </section>
 
-<!-- Keep this </section> ONLY if the section above doesn't already close itself -->
-</section>
-
-<!-- Keep this </section> ONLY if the section above doesn't already close itself -->
-</section>
-        <section id="photos" class="section">
+    <section id="photos" class="section">
       <div class="container">
         <div class="section-header">
           <h2>Build &amp; Shop Photos</h2>
@@ -117,7 +117,7 @@
 
         <div class="photo-grid">
           <figure class="photo-card" tabindex="0">
-            <img src="photos/purchase day 1.jpg" alt="First day" loading="lazy" />
+            <img src="photos/van-exterior.jpg" alt="1998 Chevy Express 1500 exterior" loading="lazy" />
             <figcaption>
               <span class="photo-tag">RIG</span>
               1998 Chevy Express 1500
@@ -125,7 +125,7 @@
           </figure>
 
           <figure class="photo-card" tabindex="0">
-            <img src="photos/new jegs crate" alt="Replacement motor from Jegs" loading="lazy" />
+            <img src="photos/vortec-engine.jpg" alt="5.7L L31 Vortec V8 engine bay" loading="lazy" />
             <figcaption>
               <span class="photo-tag">DRIVETRAIN</span>
               5.7L L31 Vortec Engine Work
@@ -143,38 +143,32 @@
       </div>
     </section>
 
-<section id="radio" class="section">
-  <div class="container">
-    <div class="section-header">
-      <h2>Shop Radio</h2>
-      <p>The rotation while wrenching on the Express and running repairs.</p>
-    </div>
+    <section id="radio" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>Shop Radio</h2>
+          <p>The rotation while wrenching on the Express and running repairs.</p>
+        </div>
 
-    <div class="player-container">
-      <div class="youtube-wrapper">
-        <iframe
-          src="https://www.youtube-nocookie.com/embed/videoseries?list=PLNZR7kVhBkX0"
-          title="Shop Radio YouTube Playlist"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen
-          loading="lazy"
-        ></iframe>
+        <div class="player-container">
+          <iframe
+            allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write"
+            frameborder="0"
+            height="450"
+            style="width: 100%; max-width: 100%; overflow: hidden; border-radius: 12px;"
+            title="Shop Radio - Apple Music Playlist"
+            sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"
+            src="https://embed.music.apple.com/us/playlist/shop-radio/pl.u-EgNrIMkDMxqP">
+          </iframe>
+          <p class="player-fallback">
+            Having trouble loading the player in your browser?
+            <a href="https://music.apple.com/us/playlist/shop-radio/pl.u-EgNrIMkDMxqP" target="_blank" rel="noopener noreferrer">Open Shop Radio directly in Apple Music</a>.
+          </p>
+        </div>
       </div>
+    </section>
 
-      <p class="player-fallback">
-        Having trouble loading the player in your browser?
-        <a
-          href="https://www.youtube.com/playlist?list=PLNZR7kVhBkX0"
-          target="_blank"
-          rel="noopener noreferrer"
-        >Open Shop Radio directly on YouTube</a>.
-      </p>
-    </div>
-  </div>
-</section>
-
-    <section id="pinterest" class="section section-alt">
+    <section id="pinterest" class="section">
       <div class="container">
         <div class="section-header">
           <h2>Pinterest</h2>
@@ -203,7 +197,8 @@
       <a href="mailto:Mike@Kellztv.com">Mike@Kellztv.com</a>
     </div>
   </footer>
-    <!-- Full-Screen Lightbox -->
+
+  <!-- Full-Screen Lightbox -->
   <div id="lightbox" class="lightbox" aria-hidden="true">
     <button class="lightbox-btn lightbox-close" aria-label="Close">&times;</button>
     <button class="lightbox-btn lightbox-prev" aria-label="Previous photo">&#10094;</button>
@@ -222,6 +217,7 @@
     let current = 0;
 
     function showPhoto(index) {
+      if (!cards.length) return;
       current = (index + cards.length) % cards.length;
       const img = cards[current].querySelector('img');
       const cap = cards[current].querySelector('figcaption');
