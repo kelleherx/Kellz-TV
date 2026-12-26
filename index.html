@@ -103,30 +103,39 @@
       </div>
     </section>
 
-    <section id="radio" class="section">
-      <div class="container">
-        <div class="section-header">
-          <h2>Shop Radio</h2>
-          <p>The rotation while wrenching on the Express and running repairs.</p>
-        </div>
+<!-- Keep this </section> ONLY if the section above doesn't already close itself -->
+</section>
 
-        <div class="player-container">
-       <iframe
-  style="border-radius: 12px"
-  src="https://open.spotify.com/embed/playlist/YOUR_PLAYLIST_ID?theme=0"
-  width="100%"
-  height="352"
-  frameborder="0"
-  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-  loading="lazy">
-</iframe>
-          <p class="player-fallback">
-            Having trouble loading the player in your browser?
-            <a href="https://music.apple.com/us/playlist/shop-radio/pl.u-EgNrIMkDMxqP" target="_blank" rel="noopener noreferrer">Open Shop Radio directly in Apple Music</a>.
-          </p>
-        </div>
-      </div>
-    </section>
+<section id="radio" class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Shop Radio</h2>
+      <p>The rotation while wrenching on the Express and running repairs.</p>
+    </div>
+
+    <div class="player-container">
+      <iframe
+        class="radio-embed"
+        src="https://open.spotify.com/embed/playlist/YOUR_PLAYLIST_ID?theme=0"
+        title="Shop Radio Spotify Playlist"
+        width="100%"
+        height="352"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy"
+      ></iframe>
+
+      <!-- Optional fallback: delete this <p> block if you don't want a text link -->
+      <p class="player-fallback">
+        Having trouble loading the player in your browser?
+        <a
+          href="https://open.spotify.com/playlist/YOUR_PLAYLIST_ID"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Open Shop Radio directly in Spotify</a>.
+      </p>
+    </div>
+  </div>
+</section>
 
     <section id="pinterest" class="section section-alt">
       <div class="container">
