@@ -64,6 +64,9 @@ body {
 .brand,
 .brand:visited,
 .brand:hover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -73,30 +76,45 @@ body {
   font-size: 1.15rem;
   letter-spacing: 0.12em;
   padding: 6px 12px 6px 6px;
-  border: 1px solid rgba(245, 158, 11, 0.4);
+  border: 1px solid rgba(245, 158, 11, 0.35);
   border-radius: 999px;
-  background: rgba(245, 158, 11, 0.08);
+  background: rgba(15, 17, 21, 0.96);
   box-shadow: 0 0 18px rgba(245, 158, 11, 0.16);
 }
 
-.brand-beacon {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background-color: var(--accent);
-  box-shadow: 0 0 10px var(--accent), 0 0 20px var(--accent);
-  animation: beaconPulse 2.2s ease-in-out infinite;
+/* Orbiting backlight around the oval */
+.brand::before {
+  content: "";
+  position: absolute;
+  inset: -140%;
+  z-index: -2;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 260deg,
+    rgba(245, 158, 11, 0.25) 300deg,
+    #fde68a 345deg,
+    var(--accent) 360deg
+  );
+  animation: ovalOrbit 3.4s linear infinite;
+  filter: blur(6px);
 }
 
-.brand-tag {
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  color: var(--bg);
-  background-color: var(--accent);
-  padding: 2px 7px;
-  border-radius: 999px;
+/* Inner dark core so the light reads from behind the oval */
+.brand::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  z-index: -1;
+  border-radius: inherit;
+  background: #14171f;
 }
+
+@keyframes ovalOrbit {
+  to {
+    transform: rotate(360deg);
+  }
+
+
 
 .nav-links {
   display: flex;
