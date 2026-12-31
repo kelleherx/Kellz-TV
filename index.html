@@ -117,4 +117,171 @@
           </div>
           <div class="carousel-controls">
             <button type="button" class="carousel-btn" id="car-prev" aria-label="Scroll photos left">&#10094;</button>
-            <button type="
+            <button type="button" class="carousel-btn" id="car-next" aria-label="Scroll photos right">&#10095;</button>
+          </div>
+        </div>
+
+        <div class="carousel-track" id="carousel-track">
+          <figure class="photo-card" tabindex="0">
+            <img src="Photos/Van-interior.jpg" alt="1998 Chevy Express 1500 interior" loading="lazy" />
+            <figcaption>
+              <span class="photo-tag">RIG</span>
+              Van Interior Build
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card" tabindex="0">
+            <img src="Photos/New Jegs crate.jpg" alt="5.7L L31 Vortec V8 crate engine" loading="lazy" />
+            <figcaption>
+              <span class="photo-tag">ENGINE</span>
+              New JEGS Crate Motor
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card" tabindex="0">
+            <img src="Photos/Purchase day 1.jpg" alt="1998 Chevy Express purchase day" loading="lazy" />
+            <figcaption>
+              <span class="photo-tag">DAY 1</span>
+              Purchase Day
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="radio" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>Shop Radio (YouTube Music)</h2>
+          <p>The rotation while wrenching on the Express and running repairs.</p>
+        </div>
+
+        <div class="player-container">
+          <iframe
+            width="100%"
+            height="360"
+            src="https://www.youtube.com/embed/videoseries?list=PLNZR7kVhBkX0"
+            title="Shop Radio - YouTube Music"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+          <p class="player-fallback">
+            Want to open the playlist directly?
+            <a href="https://music.youtube.com/playlist?list=PLNZR7kVhBkX0" target="_blank" rel="noopener noreferrer">Open Shop Radio in YouTube Music</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pinterest" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Pinterest</h2>
+          <p>Saved reference pins, build ideas, and visual inspiration.</p>
+        </div>
+
+        <div class="pinterest-card">
+          <p class="pinterest-copy">
+            Open the exact saved pin or browse the full <strong>@kelleherx</strong> profile.
+          </p>
+          <div class="pinterest-actions">
+            <a
+              class="btn btn-primary"
+              href="https://pin.it/21m5KDDhy"
+              target="_blank"
+              rel="noopener noreferrer">
+              Open Exact Pin
+            </a>
+            <a
+              class="btn btn-secondary"
+              href="https://www.pinterest.com/kelleherx/"
+              target="_blank"
+              rel="noopener noreferrer">
+              @kelleherx Profile
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="container footer-bar">
+      <p>&copy; 2026 KellzTV. Built on static HTML &amp; CSS.</p>
+      <a href="mailto:Mike@Kellztv.com">Mike@Kellztv.com</a>
+    </div>
+  </footer>
+
+  <!-- Full-Screen Lightbox -->
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button type="button" class="lightbox-btn lightbox-close" aria-label="Close">&times;</button>
+    <button type="button" class="lightbox-btn lightbox-prev" aria-label="Previous photo">&#10094;</button>
+    <figure class="lightbox-stage">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <button type="button" class="lightbox-btn lightbox-next" aria-label="Next photo">&#10095;</button>
+  </div>
+
+  <script>
+    // Carousel arrows
+    const track = document.getElementById('carousel-track');
+    const prevBtn = document.getElementById('car-prev');
+    const nextBtn = document.getElementById('car-next');
+    if (track && prevBtn && nextBtn) {
+      prevBtn.addEventListener('click', () => track.scrollBy({ left: -260, behavior: 'smooth' }));
+      nextBtn.addEventListener('click', () => track.scrollBy({ left: 260, behavior: 'smooth' }));
+    }
+
+    // Lightbox
+    const cards = Array.from(document.querySelectorAll('.photo-card'));
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    const lbCap = document.getElementById('lightbox-caption');
+    let current = 0;
+
+    function showPhoto(index) {
+      if (!cards.length) return;
+      current = (index + cards.length) % cards.length;
+      const img = cards[current].querySelector('img');
+      const cap = cards[current].querySelector('figcaption');
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lbCap.textContent = cap ? cap.textContent.trim().replace(/\s+/g, ' ') : img.alt;
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+    }
+
+    cards.forEach((card, i) => {
+      card.addEventListener('click', () => showPhoto(i));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          showPhoto(i);
+        }
+      });
+    });
+
+    lightbox.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
+    lightbox.querySelector('.lightbox-prev').addEventListener('click', () => showPhoto(current - 1));
+    lightbox.querySelector('.lightbox-next').addEventListener('click', () => showPhoto(current + 1));
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') showPhoto(current - 1);
+      if (e.key === 'ArrowRight') showPhoto(current + 1);
+    });
+  </script>
+</body>
+</html>
