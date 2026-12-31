@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My 98 Express</title>
+  <title>KellzTV | Van Build, Trades &amp; Shop Radio</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -110,180 +110,11 @@
 
     <section id="photos" class="section">
       <div class="container">
-        <div class="section-header">
-          <h2>Build &amp; Shop Photos</h2>
-          <p>Tap any shot to expand it full-screen.</p>
-        </div>
-
-        <div class="photo-grid">
-          <figure class="photo-card" tabindex="0">
-            <img src="Photos/Purchase-day-1.jpg" alt="1998 Chevy Express 1500 exterior" loading="lazy" />
-            <figcaption>
-              <span class="photo-tag">RIG</span>
-              1998 Chevy Express 1500
-            </figcaption>
-          </figure>
-
-          <figure class="photo-card" tabindex="0">
-            <img src="Photos/New-Jegs-Crate.jpg" alt="5.7L L31 Vortec V8 engine bay" loading="lazy" />
-            <figcaption>
-              <span class="photo-tag">DRIVETRAIN</span>
-              5.7L L31 Vortec
-            </figcaption>
-          </figure>
-
-          <figure class="photo-card" tabindex="0">
-            <img src="Photos/Van-interior.jpg" alt="Camper conversion interior framing and wiring" loading="lazy" />
-            <figcaption>
-              <span class="photo-tag">INTERIOR</span>
-               Interior
-            </figcaption>
-          </figure>
-          
-          <figure class="photo-card" tabindex="0">
-            <img src="Photos/Enginebay.jpg" alt="Motor swap" loading="lazy" />
-            <figcaption>
-              <span class="photo-tag">Motor</span>
-               5.7L L31 Vortec
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section id="radio" class="section section-alt">
-      <div class="container">
-        <div class="section-header">
-          <h2>Shop Radio</h2>
-          <p>The rotation while wrenching on the Express and running repairs.</p>
-        </div>
-
-        <div class="player-container">
-          <iframe
-            allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write"
-            frameborder="0"
-            height="450"
-            style="width: 100%; max-width: 100%; overflow: hidden; border-radius: 12px;"
-            title="Shop Radio - Apple Music Playlist"
-            sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"
-            src="https://embed.music.apple.com/us/playlist/shop-radio/pl.u-EgNrIMkDMxqP">
-          </iframe>
-          <p class="player-fallback">
-            Having trouble loading the player in your browser?
-            <a href="https://music.apple.com/us/playlist/shop-radio/pl.u-EgNrIMkDMxqP" target="_blank" rel="noopener noreferrer">Open Shop Radio directly in Apple Music</a>.
-          </p>
-        </div>
-      </div>
-    </section>
-
-        <section id="pinterest" class="section">
-      <div class="container">
-        <div class="section-header">
-          <h2>Pinterest</h2>
-          <p>Live reference pin and visual inspiration on the page.</p>
-        </div>
-
-        <div class="pinterest-embed-grid">
-          <div class="pinterest-embed-box">
-            <a
-              data-pin-do="embedPin"
-              data-pin-width="large"
-              href="https://pin.it/21m5KDDhy">
-            </a>
+        <div class="section-header carousel-header">
+          <div>
+            <h2>Build &amp; Shop Photos</h2>
+            <p>Swipe or use arrows. Tap any photo to expand full-screen.</p>
           </div>
-
-          <div class="pinterest-card">
-            <p class="pinterest-copy">
-              Want the full board view or to save it to your own account?
-            </p>
-            <div class="pinterest-actions">
-              <a
-                class="btn btn-secondary"
-                href="https://pin.it/21m5KDDhy"
-                target="_blank"
-                rel="noopener noreferrer">
-                Open Exact Pin
-              </a>
-              <a
-                class="btn btn-secondary"
-                href="https://www.pinterest.com/kelleherx/"
-                target="_blank"
-                rel="noopener noreferrer">
-                @kelleherx Profile
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer id="contact" class="site-footer">
-    <div class="container footer-bar">
-      <p>&copy; 2026 KellzTV. Built on static HTML &amp; CSS.</p>
-      <a href="mailto:kelleherx@gmail.comcom">Email Here</a>
-    </div>
-  </footer>
-
-  <!-- Full-Screen Lightbox -->
-  <div id="lightbox" class="lightbox" aria-hidden="true">
-    <button class="lightbox-btn lightbox-close" aria-label="Close">&times;</button>
-    <button class="lightbox-btn lightbox-prev" aria-label="Previous photo">&#10094;</button>
-    <figure class="lightbox-stage">
-      <img id="lightbox-img" src="" alt="" />
-      <figcaption id="lightbox-caption"></figcaption>
-    </figure>
-    <button class="lightbox-btn lightbox-next" aria-label="Next photo">&#10095;</button>
-  </div>
-
-  <script>
-    const cards = Array.from(document.querySelectorAll('.photo-card'));
-    const lightbox = document.getElementById('lightbox');
-    const lbImg = document.getElementById('lightbox-img');
-    const lbCap = document.getElementById('lightbox-caption');
-    let current = 0;
-
-    function showPhoto(index) {
-      if (!cards.length) return;
-      current = (index + cards.length) % cards.length;
-      const img = cards[current].querySelector('img');
-      const cap = cards[current].querySelector('figcaption');
-      lbImg.src = img.src;
-      lbImg.alt = img.alt;
-      lbCap.textContent = cap ? cap.textContent.trim().replace(/\s+/g, ' ') : img.alt;
-      lightbox.classList.add('open');
-      lightbox.setAttribute('aria-hidden', 'false');
-    }
-
-    function closeLightbox() {
-      lightbox.classList.remove('open');
-      lightbox.setAttribute('aria-hidden', 'true');
-    }
-
-    cards.forEach((card, i) => {
-      card.addEventListener('click', () => showPhoto(i));
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          showPhoto(i);
-        }
-      });
-    });
-
-    lightbox.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
-    lightbox.querySelector('.lightbox-prev').addEventListener('click', () => showPhoto(current - 1));
-    lightbox.querySelector('.lightbox-next').addEventListener('click', () => showPhoto(current + 1));
-
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (!lightbox.classList.contains('open')) return;
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowLeft') showPhoto(current - 1);
-      if (e.key === 'ArrowRight') showPhoto(current + 1);
-    });
-  </script>
-</body>
-</html>
+          <div class="carousel-controls">
+            <button type="button" class="carousel-btn" id="car-prev" aria-label="Scroll photos left">&#10094;</button>
+            <button type="
